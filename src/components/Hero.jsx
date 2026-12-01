@@ -108,8 +108,8 @@ function Hero({ headingRef }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: totalDuration, duration: 0.8, ease: "easeOut" }}
         className="text-4xl sm:text-5xl md:text-6xl font-bold text-white text-center mt-6 min-h-20 focus:outline-none"
-        aria-label={name}
       >
+        <span className="sr-only">{name}</span>
         <span aria-hidden="true">
           <TypewriterText text={name} delay={totalDuration * 1000} speed={40} showCursor={true} key={`name-${langue}`} />
         </span>
