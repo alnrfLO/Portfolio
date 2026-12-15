@@ -6,9 +6,13 @@ import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
 import AccessibilitePage from './pages/AccessibilitePage'
 import MentionsLegalesPage from './pages/MentionsLegalesPage'
+import Guirlande from './components/noel/Guirlande'
+import Neige from './components/noel/Neige'
+import { useNoel } from './hooks/useNoel'
 
 function App() {
   const { t } = useLanguage()
+  const noel = useNoel()
   return (
     <MotionConfig reducedMotion="user">
       <a
@@ -17,10 +21,19 @@ function App() {
       >
         {t.skipToContent}
       </a>
-      <div className="min-h-screen text-white pt-[62px]" style={{ background: 'linear-gradient(160deg, #0b0f19 0%, #101a2c 50%, #0b0f19 100%)' }}>
+      <div
+        className="min-h-screen pt-(--hauteur-header) text-white"
+        style={{
+          background: 'linear-gradient(160deg, #0b0f19 0%, #101a2c 50%, #0b0f19 100%)',
+          // Navbar de 62 px, plus la guirlande de 22 px en décembre
+          '--hauteur-header': noel ? '84px' : '62px',
+        }}
+      >
         <div className="fixed inset-x-0 top-0 z-50">
           <NavBar />
+          {noel && <Guirlande />}
         </div>
+        {noel && <Neige />}
 
         <Routes>
           <Route path="/" element={<HomePage />} />

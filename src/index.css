@@ -25,3 +25,50 @@ h1, h2, h3, h4 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Mode Noël : guirlande et neige (voir src/components/noel) */
+@keyframes guirlande-scintille {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.guirlande-ampoule {
+  animation: guirlande-scintille 2.6s ease-in-out infinite;
+}
+
+@keyframes neige-tombe {
+  from { transform: translate3d(0, -5vh, 0); }
+  to { transform: translate3d(0, 105vh, 0); }
+}
+
+@keyframes neige-oscille {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(12px); }
+}
+
+.neige-flocon {
+  position: absolute;
+  top: 0;
+  animation-name: neige-tombe;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.neige-oscille {
+  display: block;
+  animation: neige-oscille ease-in-out infinite alternate;
+}
+
+/* Animations réduites : guirlande fixe, neige figée à sa place */
+@media (prefers-reduced-motion: reduce) {
+  .guirlande-ampoule,
+  .neige-oscille {
+    animation: none !important;
+  }
+
+  .neige-flocon {
+    animation: none !important;
+    transform: translateY(var(--y-fige));
+  }
+}
