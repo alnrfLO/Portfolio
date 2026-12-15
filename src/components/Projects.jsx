@@ -254,7 +254,7 @@ function Modal({ project, onClose, returnFocusRef }) {
 function variablesDossier(tech) {
   const { teinte } = couleurDe(tech)
   return {
-    '--dossier-fond': `color-mix(in srgb, ${teinte} 12%, #0c1322)`,
+    '--dossier-fond': `color-mix(in srgb, ${teinte} 14%, #10222A)`,
     '--dossier-bord': `color-mix(in srgb, ${teinte} 40%, transparent)`,
     '--dossier-icone': `color-mix(in srgb, ${teinte} 65%, white)`,
   }
