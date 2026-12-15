@@ -106,11 +106,11 @@ const translations = {
     mentionsLegalesDerniereMaj: "Dernière mise à jour : 29 juillet 2026",
     formationItems: [
       { date: "2023-2024", titre: "Baccalauréat général", detail: "Option Mathématiques & NSI, Lycée Paul Le Rolland, Drancy" },
-      { date: "2024 – aujourd'hui", titre: "BUT MMI", detail: "Parcours Développement Web, IUT de Bobigny, Université Sorbonne Paris Nord" },
+      { date: "2024 – aujourd'hui", titre: "BUT MMI · 3e année", detail: "Parcours Développement Web, IUT de Bobigny, Université Sorbonne Paris Nord" },
     ],
     experienceItems: [
       { date: "Juil – Août 2024", titre: "Animateur sportif", detail: "Ville de Bobigny, animation sportive, encadrement de groupes (Bobigny Plage JO)" },
-      { date: "Avr. 2026 – aujourd'hui", titre: "Stagiaire Assistant Software Engineer", detail: "Hermès, Paris. Node.js / TypeScript, tests unitaires, code reviews, rituels Agile" },
+      { date: "Avr. – Août 2026", titre: "Stagiaire Assistant Software Engineer", detail: "Hermès Digital, Paris. Node.js / TypeScript, tests unitaires, code reviews, rituels Agile" },
     ],
     sportAchievements: [
       { medal: "🥇", text: "2021, compétition internationale, Portugal" },
@@ -261,11 +261,11 @@ const translations = {
     mentionsLegalesDerniereMaj: "Last updated: July 29, 2026",
     formationItems: [
       { date: "2023-2024", titre: "General Baccalauréat", detail: "Mathematics & Computer Science track, Lycée Paul Le Rolland, Drancy" },
-      { date: "2024 – present", titre: "BUT MMI", detail: "Web Development track, IUT de Bobigny, Sorbonne Paris Nord University" },
+      { date: "2024 – present", titre: "BUT MMI · 3rd year", detail: "Web Development track, IUT de Bobigny, Sorbonne Paris Nord University" },
     ],
     experienceItems: [
       { date: "Jul – Aug 2024", titre: "Sports coach", detail: "City of Bobigny, sports coaching, group supervision (Bobigny Plage JO)" },
-      { date: "Apr. 2026 – present", titre: "Assistant Software Engineer Intern", detail: "Hermès, Paris. Node.js / TypeScript, unit testing, code reviews, Agile ceremonies" },
+      { date: "Apr. – Aug. 2026", titre: "Assistant Software Engineer Intern", detail: "Hermès Digital, Paris. Node.js / TypeScript, unit testing, code reviews, Agile ceremonies" },
     ],
     sportAchievements: [
       { medal: "🥇", text: "2021, international competition, Portugal" },
@@ -416,11 +416,11 @@ const translations = {
     mentionsLegalesDerniereMaj: "Última atualização: 29 de julho de 2026",
     formationItems: [
       { date: "2023-2024", titre: "Ensino secundário geral", detail: "Especialidade em Matemática e Informática, Lycée Paul Le Rolland, Drancy" },
-      { date: "2024 – atualidade", titre: "BUT MMI", detail: "Percurso de Desenvolvimento Web, IUT de Bobigny, Universidade Sorbonne Paris Nord" },
+      { date: "2024 – atualidade", titre: "BUT MMI · 3.º ano", detail: "Percurso de Desenvolvimento Web, IUT de Bobigny, Universidade Sorbonne Paris Nord" },
     ],
     experienceItems: [
       { date: "Jul – Ago 2024", titre: "Monitor desportivo", detail: "Câmara de Bobigny, animação desportiva, enquadramento de grupos (Bobigny Plage JO)" },
-      { date: "Abr. 2026 – atualidade", titre: "Estagiário Assistant Software Engineer", detail: "Hermès, Paris. Node.js / TypeScript, testes unitários, code reviews, rituais Agile" },
+      { date: "Abr. – Ago. 2026", titre: "Estagiário Assistant Software Engineer", detail: "Hermès Digital, Paris. Node.js / TypeScript, testes unitários, code reviews, rituais Agile" },
     ],
     sportAchievements: [
       { medal: "🥇", text: "2021, competição internacional, Portugal" },
@@ -571,11 +571,11 @@ const translations = {
     mentionsLegalesDerniereMaj: "Última actualización: 29 de julio de 2026",
     formationItems: [
       { date: "2023-2024", titre: "Bachillerato general", detail: "Especialidad en Matemáticas e Informática, Lycée Paul Le Rolland, Drancy" },
-      { date: "2024 – actualidad", titre: "BUT MMI", detail: "Itinerario de Desarrollo Web, IUT de Bobigny, Universidad Sorbonne Paris Nord" },
+      { date: "2024 – actualidad", titre: "BUT MMI · 3.er año", detail: "Itinerario de Desarrollo Web, IUT de Bobigny, Universidad Sorbonne Paris Nord" },
     ],
     experienceItems: [
       { date: "Jul – Ago 2024", titre: "Monitor deportivo", detail: "Ayuntamiento de Bobigny, animación deportiva, supervisión de grupos (Bobigny Plage JO)" },
-      { date: "Abr. 2026 – actualidad", titre: "Becario Assistant Software Engineer", detail: "Hermès, París. Node.js / TypeScript, pruebas unitarias, revisiones de código, rituales Ágiles" },
+      { date: "Abr. – Ago. 2026", titre: "Becario Assistant Software Engineer", detail: "Hermès Digital, París. Node.js / TypeScript, pruebas unitarias, revisiones de código, rituales Ágiles" },
     ],
     sportAchievements: [
       { medal: "🥇", text: "2021, competición internacional, Portugal" },
