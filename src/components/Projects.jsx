@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useLanguage } from '../context/useLanguage'
+import { useModale } from '../hooks/useModale'
 
 const img = (chemin) => `/assets/projets/${chemin}`
 
@@ -25,19 +26,63 @@ const projects = [
   { id: "proj18", titre: "Chaos (mod Minecraft)", tech: "Java", type: "perso", github: "https://github.com/alnrfLO/chaos_mode", live: "https://github.com/alnrfLO/chaos_mode", photos: [img("chaos/portail.webp"), img("chaos/dimension.webp"), img("chaos/campfire.webp"), img("chaos/campfire-interface.webp"), img("chaos/onglet-creatif.webp"), img("chaos/epee.webp")] },
 ]
 
+// Couleur de chaque langage : classes du badge et teinte (hex) de son dossier
 const couleurs = {
-  "Python": "bg-blue-500/20 text-blue-300 border-blue-500/30",
-  "HTML/CSS/PHP": "bg-orange-500/20 text-orange-300 border-orange-500/30",
-  "JS/HTML/CSS": "bg-yellow-500/20 text-yellow-300 border-yellow-500/30",
-  "React": "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
-  "Java": "bg-red-500/20 text-red-300 border-red-500/30",
+  "Python": { badge: "bg-blue-500/20 text-blue-300 border-blue-500/30", teinte: "#3b82f6" },
+  "HTML/CSS/PHP": { badge: "bg-orange-500/20 text-orange-300 border-orange-500/30", teinte: "#f97316" },
+  "JS/HTML/CSS": { badge: "bg-yellow-500/20 text-yellow-300 border-yellow-500/30", teinte: "#eab308" },
+  "React": { badge: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30", teinte: "#06b6d4" },
+  "Java": { badge: "bg-red-500/20 text-red-300 border-red-500/30", teinte: "#ef4444" },
+  "Ren'Py": { badge: "bg-violet-500/20 text-violet-300 border-violet-500/30", teinte: "#8b5cf6" },
 }
+const couleurParDefaut = { badge: "bg-gray-500/20 text-gray-300 border-gray-500/30", teinte: "#6b7280" }
+const couleurDe = (tech) => couleurs[tech] ?? couleurParDefaut
 
-const technosDisponibles = ["Toutes", ...new Set(projects.map(p => p.tech))]
+// Un dossier par langage, tiré des données : un nouveau projet tombe tout seul
+// dans le bon dossier, et un langage absent de cet ordre s'ajoute à la fin.
+const ordreDossiers = ["Python", "React", "JS/HTML/CSS", "HTML/CSS/PHP", "Java", "Ren'Py"]
+const rang = (tech) => {
+  const i = ordreDossiers.indexOf(tech)
+  return i === -1 ? ordreDossiers.length : i
+}
+const dossiers = [...new Set(projects.map(p => p.tech))].sort((a, b) => rang(a) - rang(b))
+const nomDossier = (tech) => tech.split('/').join(' / ')
 
 const couleursType = {
   perso: "text-pink-400 bg-pink-400/10",
   scolaire: "text-green-400 bg-green-400/10",
+}
+
+const focusClasses = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+
+// « 1 projet », « 4 projets »… selon les règles de pluriel de la langue
+function compterProjets(n, langue, t) {
+  const forme = new Intl.PluralRules(langue).select(n)
+  return `${n} ${t.projetsCompteur[forme] ?? t.projetsCompteur.other}`
+}
+
+function IconeDossier({ className = '' }) {
+  return (
+    <svg aria-hidden="true" focusable="false" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+      <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.38a1.5 1.5 0 0 1 1.06.44L11.5 7h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" />
+      <path d="M3 10h18" />
+    </svg>
+  )
+}
+
+function BoutonFermer({ ref, onClick }) {
+  const { t } = useLanguage()
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onClick}
+      aria-label={t.fermer}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-gray-300 transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-white ${focusClasses}`}
+    >
+      <svg aria-hidden="true" focusable="false" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  )
 }
 
 const boutonPhoto = "absolute top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-[#0a1628]/75 text-white hover:bg-[#0a1628] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 transition-colors"
@@ -90,57 +135,22 @@ function Galerie({ project }) {
 
 function Modal({ project, onClose, returnFocusRef }) {
   const { t } = useLanguage()
+  const overlayRef = useRef(null)
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
   const titleId = `modal-title-${project.id}`
-  const couleurTech = couleurs[project.tech] || 'bg-gray-500/20 text-gray-300 border-gray-500/30'
+  const couleurTech = couleurDe(project.tech).badge
   const aUnSite = project.live && project.live !== project.github
 
-  useEffect(() => {
-    const previouslyFocused = returnFocusRef?.current ?? document.activeElement
-    const root = document.getElementById('root')
-    const overflowInitial = document.body.style.overflow
-    root?.setAttribute('inert', '')
-    document.body.style.overflow = 'hidden'
-    closeButtonRef.current?.focus()
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose()
-        return
-      }
-      if (e.key === 'Tab' && dialogRef.current) {
-        const focusables = dialogRef.current.querySelectorAll(
-          'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'
-        )
-        if (focusables.length === 0) return
-        const first = focusables[0]
-        const last = focusables[focusables.length - 1]
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      root?.removeAttribute('inert')
-      document.body.style.overflow = overflowInitial
-      previouslyFocused?.focus?.()
-    }
-  }, [onClose, returnFocusRef])
+  useModale({ overlayRef, dialogRef, initialFocusRef: closeButtonRef, onClose, returnFocusRef })
 
   return createPortal(
     <motion.div
+      ref={overlayRef}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
       onClick={onClose}
     >
       <motion.div
@@ -171,14 +181,7 @@ function Modal({ project, onClose, returnFocusRef }) {
             </div>
             <h3 id={titleId} className="font-display text-2xl font-bold leading-tight text-white sm:text-3xl">{project.titre}</h3>
           </div>
-          <button
-            ref={closeButtonRef}
-            onClick={onClose}
-            aria-label={t.fermer}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-gray-300 hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 transition-colors"
-          >
-            <svg aria-hidden="true" focusable="false" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
+          <BoutonFermer ref={closeButtonRef} onClick={onClose} />
         </div>
 
         <div className="overflow-y-auto px-6 pb-6 sm:px-8 sm:pb-8 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-visible">
@@ -247,50 +250,235 @@ function Modal({ project, onClose, returnFocusRef }) {
   )
 }
 
-function Projects() {
-  const [selected, setSelected] = useState(null)
-  const [filtre, setFiltre] = useState("tous")
-  const [techno, setTechno] = useState("Toutes")
-  const { t } = useLanguage()
-  const triggerRef = useRef(null)
-
-  const ouvrirProjet = (p, e) => {
-    triggerRef.current = e.currentTarget
-    setSelected(p)
+// Teintes d'un dossier, dérivées de la couleur de son langage
+function variablesDossier(tech) {
+  const { teinte } = couleurDe(tech)
+  return {
+    '--dossier-fond': `color-mix(in srgb, ${teinte} 12%, #0c1322)`,
+    '--dossier-bord': `color-mix(in srgb, ${teinte} 40%, transparent)`,
+    '--dossier-icone': `color-mix(in srgb, ${teinte} 65%, white)`,
   }
+}
 
-  const fermerProjet = useCallback(() => setSelected(null), [])
+const bordureDossier = "border-(--dossier-bord) transition-colors group-enabled:group-hover:border-cyan-400 group-focus-visible:border-cyan-400"
 
-  const projectsFiltres = projects
-    .filter(p => filtre === "tous" || p.type === filtre)
-    .filter(p => techno === "Toutes" || p.tech === techno)
+function Dossier({ tech, projets, onOpen, index }) {
+  const { t, langue } = useLanguage()
+  const vide = projets.length === 0
+  const vignettes = projets.filter(p => p.photos.length > 0).slice(0, 3)
 
   return (
-    <section id="Projects" className="min-h-screen px-6 md:px-16 pt-32 pb-24 text-white">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-4xl font-bold text-white mb-8"
+    <motion.li
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.06 }}
+      viewport={{ once: true }}
+    >
+      <button
+        type="button"
+        onClick={onOpen}
+        disabled={vide}
+        aria-haspopup="dialog"
+        style={variablesDossier(tech)}
+        className={`group relative block w-full rounded-2xl pt-5 text-left transition-transform duration-200 enabled:hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-45 ${focusClasses}`}
       >
-        {t.projetsTitle}
-      </motion.h2>
+        {/* Onglet du dossier : il recouvre la bordure haute du corps */}
+        <span aria-hidden="true" className={`absolute top-0 left-0 z-10 h-[21px] w-2/5 max-w-44 rounded-t-xl border border-b-0 bg-(--dossier-fond) ${bordureDossier}`} />
 
-      <div className="mb-8">
-        <p className="text-sm text-cyan-400/70 mb-3 text-center">{t.filtreStatut}</p>
-        <div className="flex justify-center gap-3" role="group" aria-label={t.filtrerParStatutLabel}>
+        <span className={`relative flex h-52 flex-col justify-end overflow-hidden rounded-2xl rounded-tl-none border bg-(--dossier-fond) p-6 ${bordureDossier}`}>
+          {/* Vignettes des premiers projets, comme des feuilles rangées dans le dossier */}
+          <span aria-hidden="true" className="absolute top-5 right-5 h-28 w-52">
+            {vignettes.map((p, i) => (
+              <img
+                key={p.id}
+                src={p.photos[0]}
+                alt=""
+                width="1920"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+                className="absolute aspect-video w-36 rounded-md border border-white/20 bg-white object-cover opacity-50 shadow-lg transition-opacity group-enabled:group-hover:opacity-75"
+                style={{ right: i * 26, top: i * 12, zIndex: 3 - i, rotate: `${[5, -3, -10][i]}deg` }}
+              />
+            ))}
+          </span>
+          <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-(--dossier-fond) from-35% to-transparent" />
+
+          <span className="relative flex items-center gap-3">
+            <IconeDossier className="h-8 w-8 shrink-0 text-(--dossier-icone)" />
+            <span>
+              <span className="block font-display text-xl font-bold text-white">{nomDossier(tech)}</span>
+              <span className="block text-sm text-gray-300">{compterProjets(projets.length, langue, t)}</span>
+            </span>
+          </span>
+        </span>
+      </button>
+    </motion.li>
+  )
+}
+
+const bandeTravaux = "h-2 shrink-0 bg-[repeating-linear-gradient(-45deg,#fbbf24_0_10px,#0a1628_10px_20px)]"
+
+function CarteProjet({ project, onOpen, index }) {
+  const { t } = useLanguage()
+  const photo = project.photos[0]
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.1 + index * 0.05 }}
+      className={`group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left transition hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-white/[0.05] ${focusClasses}`}
+    >
+      <span className="relative block aspect-video overflow-hidden bg-white">
+        {photo ? (
+          <img
+            src={photo}
+            alt=""
+            width="1920"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full scale-[1.15] object-cover transition-transform duration-500 group-hover:scale-[1.22]"
+          />
+        ) : (
+          <span aria-hidden="true" className="flex h-full flex-col bg-[#0a1628]">
+            <span className={bandeTravaux} />
+            <span className="flex flex-1 items-center justify-center text-4xl">🚧</span>
+            <span className={bandeTravaux} />
+          </span>
+        )}
+        {project.enTravaux && (
+          <span className="absolute top-3 left-3 rounded-full border border-cyan-400/60 bg-[#0a1628] px-2.5 py-1 text-[11px] font-semibold tracking-wider text-cyan-300 uppercase">
+            {t.enTravaux}
+          </span>
+        )}
+      </span>
+
+      <span className="flex flex-1 flex-col gap-3 p-4">
+        <span className="font-display leading-snug font-bold text-white">{project.titre}</span>
+        <span className="mt-auto flex flex-wrap gap-2">
+          <span className={`rounded-full border px-2.5 py-1 text-xs ${couleurDe(project.tech).badge}`}>{nomDossier(project.tech)}</span>
+          <span className={`rounded-full px-2.5 py-1 text-xs ${couleursType[project.type]}`}>
+            {project.type === 'perso' ? t.perso : t.scolaire}
+          </span>
+        </span>
+        <span className="sr-only">{t.voirDetails}</span>
+      </span>
+    </motion.button>
+  )
+}
+
+function ModaleDossier({ tech, projets, onClose, onOpenProject, returnFocusRef }) {
+  const { t, langue } = useLanguage()
+  const overlayRef = useRef(null)
+  const dialogRef = useRef(null)
+  const closeButtonRef = useRef(null)
+  const titreId = 'modale-dossier-titre'
+
+  useModale({ overlayRef, dialogRef, initialFocusRef: closeButtonRef, onClose, returnFocusRef })
+
+  return createPortal(
+    <motion.div
+      ref={overlayRef}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-6"
+      onClick={onClose}
+    >
+      <motion.div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titreId}
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 16, scale: 0.98 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+        style={variablesDossier(tech)}
+        className="flex max-h-[92dvh] w-full max-w-[1380px] flex-col overflow-hidden rounded-[20px] border border-cyan-400/25 bg-[#0A1628] shadow-[0_0_80px_-20px_rgba(34,211,238,0.35)]"
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="flex items-center gap-4 p-5 sm:p-8 sm:pb-6">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-(--dossier-bord) bg-(--dossier-fond)">
+            <IconeDossier className="h-7 w-7 text-(--dossier-icone)" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id={titreId} className="font-display text-2xl leading-tight font-bold text-white sm:text-3xl">{nomDossier(tech)}</h2>
+            <p className="text-sm text-gray-300">{compterProjets(projets.length, langue, t)}</p>
+          </div>
+          <BoutonFermer ref={closeButtonRef} onClick={onClose} />
+        </div>
+
+        <div className="overflow-y-auto px-5 pt-1 pb-5 sm:px-8 sm:pb-8">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {projets.map((p, i) => (
+              <li key={p.id}>
+                <CarteProjet project={p} index={i} onOpen={(e) => onOpenProject(p, e)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
+    </motion.div>,
+    document.body
+  )
+}
+
+function Projects() {
+  const { t, langue } = useLanguage()
+  const [filtre, setFiltre] = useState("tous")
+  const [dossierOuvert, setDossierOuvert] = useState(null)
+  const [selected, setSelected] = useState(null)
+  const dossierTriggerRef = useRef(null)
+  const projetTriggerRef = useRef(null)
+
+  const visibles = projects.filter(p => filtre === "tous" || p.type === filtre)
+  const projetsDe = (tech) => visibles.filter(p => p.tech === tech)
+
+  const ouvrirDossier = (tech, e) => {
+    dossierTriggerRef.current = e.currentTarget
+    setDossierOuvert(tech)
+  }
+  const fermerDossier = useCallback(() => setDossierOuvert(null), [])
+
+  const ouvrirProjet = useCallback((p, e) => {
+    projetTriggerRef.current = e.currentTarget
+    setSelected(p)
+  }, [])
+  const fermerProjet = useCallback(() => setSelected(null), [])
+
+  return (
+    <section id="Projects" className="mx-auto w-full max-w-[1440px] px-6 pt-32 pb-24 text-white lg:px-12">
+      <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-4xl font-bold text-white"
+        >
+          {t.projetsTitle}
+        </motion.h2>
+
+        {/* Filtre statut : il agit sur le contenu et les compteurs des dossiers */}
+        <div className="flex flex-wrap gap-3" role="group" aria-label={t.filtrerParStatutLabel}>
           {[
             { key: "tous", label: t.tous },
-            { key: "perso", label: t.perso },
             { key: "scolaire", label: t.scolaire },
+            { key: "perso", label: t.perso },
           ].map(f => (
             <button
               key={f.key}
+              type="button"
               onClick={() => setFiltre(f.key)}
               aria-pressed={filtre === f.key}
-              className={`px-5 py-2 rounded-full border transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
+              className={`rounded-full border px-5 py-2 transition-colors ${focusClasses} ${
                 filtre === f.key
-                  ? 'bg-cyan-400 text-[#04080f] border-cyan-400 font-semibold'
+                  ? 'border-cyan-400 bg-cyan-400 font-semibold text-[#04080f]'
                   : 'border-cyan-400/40 text-white hover:bg-cyan-400/10'
               }`}
             >
@@ -299,55 +487,30 @@ function Projects() {
           ))}
         </div>
       </div>
+      <p className="sr-only" aria-live="polite">{compterProjets(visibles.length, langue, t)}</p>
 
-      <div className="mb-10">
-        <p className="text-sm text-cyan-400/70 mb-3 text-center">{t.filtreTechno}</p>
-        <div className="flex justify-center gap-3 flex-wrap" role="group" aria-label={t.filtrerParTechnoLabel}>
-          {technosDisponibles.map(tech => (
-            <button
-              key={tech}
-              onClick={() => setTechno(tech)}
-              aria-pressed={techno === tech}
-              className={`px-5 py-2 rounded-full border transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
-                techno === tech
-                  ? 'bg-cyan-400 text-[#04080f] border-cyan-400 font-semibold'
-                  : 'border-cyan-400/40 text-white hover:bg-cyan-400/10'
-              }`}
-            >
-              {tech === "Toutes" ? t.toutes : tech}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {projectsFiltres.map((p, i) => (
-          <motion.button
-            key={p.titre}
-            type="button"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.08 }}
-            onClick={(e) => ouvrirProjet(p, e)}
-            aria-label={`${p.titre} : ${t.voirDetails}`}
-            className="text-left bg-white/[0.03] border-l-2 border-cyan-400/40 rounded-r-xl p-6 hover:bg-white/[0.06] hover:border-cyan-400/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 transition-all cursor-pointer"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <span className={`text-xs px-2 py-1 rounded-full border ${couleurs[p.tech] || 'bg-gray-500/20 text-gray-300 border-gray-500/30'}`}>
-                {p.tech}
-              </span>
-              <span className={`text-xs px-2 py-1 rounded-full ${couleursType[p.type]}`}>
-                {p.type === 'perso' ? t.perso : t.scolaire}
-              </span>
-            </div>
-            <h3 className="text-white font-bold mb-2">{p.titre}</h3>
-            <p className="text-gray-300 text-sm">{t[p.id + 'desc'] ? t[p.id + 'desc'].substring(0, 80) + '...' : t.clicDetails}</p>
-          </motion.button>
+      {/* Dossiers par langage */}
+      <ul className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {dossiers.map((tech, i) => (
+          <Dossier key={tech} tech={tech} projets={projetsDe(tech)} index={i} onOpen={(e) => ouvrirDossier(tech, e)} />
         ))}
-      </div>
+      </ul>
 
       <AnimatePresence>
-        {selected && <Modal key={selected.id} project={selected} onClose={fermerProjet} returnFocusRef={triggerRef} />}
+        {dossierOuvert && (
+          <ModaleDossier
+            key={dossierOuvert}
+            tech={dossierOuvert}
+            projets={projetsDe(dossierOuvert)}
+            onClose={fermerDossier}
+            onOpenProject={ouvrirProjet}
+            returnFocusRef={dossierTriggerRef}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {selected && <Modal key={selected.id} project={selected} onClose={fermerProjet} returnFocusRef={projetTriggerRef} />}
       </AnimatePresence>
     </section>
   )
