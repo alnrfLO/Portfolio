@@ -40,7 +40,7 @@ function About() {
   const { t } = useLanguage()
 
   return (
-    <section id="A-Propos" className="mx-auto w-full max-w-[1440px] px-6 pt-32 pb-24 text-white lg:px-12">
+    <section id="A-Propos" className="mx-auto w-full max-w-[1440px] scroll-mt-(--hauteur-header) px-6 py-16 text-white lg:px-12">
       <motion.h2 {...apparition()} className="mb-12 text-4xl font-bold text-white">
         {t.apropos}
       </motion.h2>

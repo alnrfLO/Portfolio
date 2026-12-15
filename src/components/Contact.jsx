@@ -18,7 +18,7 @@ function Contact() {
   const { t } = useLanguage()
 
   return (
-    <section id="Contact" className="mx-auto w-full max-w-[1440px] px-6 pt-32 pb-24 text-white lg:px-12">
+    <section id="Contact" className="mx-auto w-full max-w-[1440px] scroll-mt-(--hauteur-header) px-6 py-16 text-white lg:px-12">
       <motion.h2 {...apparition()} className="mb-4 text-4xl font-bold text-white">
         {t.contactTitle}
       </motion.h2>

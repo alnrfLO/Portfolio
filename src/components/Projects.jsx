@@ -453,7 +453,7 @@ function Projects() {
   const fermerProjet = useCallback(() => setSelected(null), [])
 
   return (
-    <section id="Projects" className="mx-auto w-full max-w-[1440px] px-6 pt-32 pb-24 text-white lg:px-12">
+    <section id="Projects" className="mx-auto w-full max-w-[1440px] scroll-mt-(--hauteur-header) px-6 py-16 text-white lg:px-12">
       <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
