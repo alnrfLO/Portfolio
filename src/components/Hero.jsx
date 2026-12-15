@@ -65,6 +65,8 @@ function TypewriterText({ text, delay = 0, speed = 50, showCursor = false }) {
 function Hero({ headingRef }) {
   const { t, langue } = useLanguage()
   const noel = useNoel()
+  // Sur mobile, le badge ne se coupe qu'avant la durée ou avant le lieu
+  const [badgeQuoi, badgeOu] = t.heroBadge.split(' · ')
   const totalDuration = paths.length * 0.1 + 0.5
   const name = "Rafael Antunes Oliveira"
 
@@ -122,13 +124,16 @@ function Hero({ headingRef }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: totalDuration - 0.3, duration: 0.5 }}
-        className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-sm font-medium text-emerald-100"
+        className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-sm font-medium text-balance text-emerald-100"
       >
-        <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
+        <span aria-hidden="true" className="relative flex h-2.5 w-2.5 shrink-0">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
         </span>
-        {t.heroBadge}
+        <span>
+          {badgeQuoi}
+          {badgeOu && <>{' '}<span className="whitespace-nowrap">· {badgeOu}</span></>}
+        </span>
       </motion.p>
 
       <motion.h1
