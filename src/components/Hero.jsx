@@ -66,40 +66,55 @@ function Hero({ headingRef }) {
   const name = "Rafael Antunes Oliveira"
 
   return (
-    <section id="Accueil" className="flex flex-col items-center justify-center min-h-screen overflow-hidden px-6 text-center">
-      <svg aria-hidden="true" focusable="false" width="280" height="230" viewBox="0 0 194 157" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="paint0_linear_231_42" x1="29.1624" y1="104" x2="29.1624" y2="155" gradientUnits="userSpaceOnUse"><stop stopColor="#889E6C"/><stop offset="1" stopColor="#354848"/></linearGradient>
-          <linearGradient id="paint1_linear_231_42" x1="53.8146" y1="67.537" x2="11.7627" y2="88.8977" gradientUnits="userSpaceOnUse"><stop stopColor="#889E6C"/><stop offset="1" stopColor="#354848"/></linearGradient>
-          <linearGradient id="paint2_linear_231_42" x1="164.956" y1="98" x2="164.956" y2="149" gradientUnits="userSpaceOnUse"><stop stopColor="#889E6C"/><stop offset="1" stopColor="#354848"/></linearGradient>
-          <linearGradient id="paint3_linear_231_42" x1="146.961" y1="68.7616" x2="174.86" y2="96.9105" gradientUnits="userSpaceOnUse"><stop stopColor="#889E6C"/><stop offset="1" stopColor="#354848"/></linearGradient>
-          <radialGradient id="paint4_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint5_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint6_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint7_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint8_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint9_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint10_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint11_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint12_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint13_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-          <radialGradient id="paint14_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(143.794 121.334) rotate(90) scale(24.439 46.4811)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
-        </defs>
+    <section id="Accueil" className="flex min-h-[calc(100svh-62px)] flex-col items-center justify-center overflow-hidden px-6 py-16 text-center">
+      <div className="relative">
+        <svg aria-hidden="true" focusable="false" width="280" height="230" viewBox="0 0 194 157" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-auto w-[220px] sm:w-[280px]">
+          <defs>
+            <linearGradient id="paint0_linear_231_42" x1="29.1624" y1="104" x2="29.1624" y2="155" gradientUnits="userSpaceOnUse"><stop stopColor="#889E6C"/><stop offset="1" stopColor="#354848"/></linearGradient>
+            <linearGradient id="paint1_linear_231_42" x1="53.8146" y1="67.537" x2="11.7627" y2="88.8977" gradientUnits="userSpaceOnUse"><stop stopColor="#889E6C"/><stop offset="1" stopColor="#354848"/></linearGradient>
+            <linearGradient id="paint2_linear_231_42" x1="164.956" y1="98" x2="164.956" y2="149" gradientUnits="userSpaceOnUse"><stop stopColor="#889E6C"/><stop offset="1" stopColor="#354848"/></linearGradient>
+            <linearGradient id="paint3_linear_231_42" x1="146.961" y1="68.7616" x2="174.86" y2="96.9105" gradientUnits="userSpaceOnUse"><stop stopColor="#889E6C"/><stop offset="1" stopColor="#354848"/></linearGradient>
+            <radialGradient id="paint4_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint5_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint6_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint7_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint8_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(73.0078 78.6579) rotate(90) scale(75.3421 49.1422)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint9_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint10_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint11_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint12_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint13_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114.222 61.8947) rotate(90) scale(61.8947 63.9233)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+            <radialGradient id="paint14_radial_231_42" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(143.794 121.334) rotate(90) scale(24.439 46.4811)"><stop offset="0.25" stopColor="#9DF3FF"/><stop offset="0.5" stopColor="#39D1FF"/><stop offset="1" stopColor="#1292FB"/></radialGradient>
+          </defs>
+  
+          {paths.map((p, i) => (
+            <motion.path
+              key={i}
+              d={p.d}
+              fill={p.fill}
+              stroke="#0086FF"
+              strokeWidth="0.5"
+              initial={{ opacity: 0, scale: 0.3 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: i * 0.1, duration: 0.4, ease: "easeOut" }}
+              style={{ transformOrigin: "97px 78px" }}
+            />
+          ))}
+        </svg>
+      </div>
 
-        {paths.map((p, i) => (
-          <motion.path
-            key={i}
-            d={p.d}
-            fill={p.fill}
-            stroke="#0086FF"
-            strokeWidth="0.5"
-            initial={{ opacity: 0, scale: 0.3 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: i * 0.1, duration: 0.4, ease: "easeOut" }}
-            style={{ transformOrigin: "97px 78px" }}
-          />
-        ))}
-      </svg>
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: totalDuration - 0.3, duration: 0.5 }}
+        className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-sm font-medium text-emerald-100"
+      >
+        <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+        </span>
+        {t.heroBadge}
+      </motion.p>
 
       <motion.h1
         ref={headingRef}
@@ -125,6 +140,15 @@ function Hero({ headingRef }) {
         <span aria-hidden="true">
           <TypewriterText text={t.devTitle} delay={(totalDuration + 1.8) * 1000} speed={30} showCursor={true} key={`subtitle-${langue}`} />
         </span>
+      </motion.p>
+
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: totalDuration + 3.2, duration: 0.6 }}
+        className="mt-6 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg"
+      >
+        {t.heroAccroche}
       </motion.p>
 
       <motion.div
