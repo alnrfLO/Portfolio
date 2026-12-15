@@ -99,7 +99,7 @@ const translations = {
     mentionsLegalesCookiesText: "Ce site utilise Vercel Web Analytics (comptage des visites) et Vercel Speed Insights (mesure des performances de chargement), tous deux fournis par l'hébergeur Vercel. Ces outils ne déposent aucun cookie et ne collectent aucune donnée personnelle ni identifiant permettant de suivre un visiteur individuellement ; les données sont agrégées et anonymes. Aucun autre outil de suivi (type Google Analytics) n'est utilisé.",
     mentionsLegalesLiensTitle: "Liens externes",
     mentionsLegalesLiensText: "Ce site contient des liens vers des sites tiers (GitHub, LinkedIn, dépôts de projets). L'éditeur n'est pas responsable du contenu ni des pratiques de confidentialité de ces sites externes.",
-    mentionsLegalesDerniereMaj: "Dernière mise à jour : 29 juillet 2026",
+    mentionsLegalesDerniereMaj: "Dernière mise à jour : 15 décembre 2026",
     formationItems: [
       { date: "2023-2024", titre: "Baccalauréat général", detail: "Option Mathématiques & NSI, Lycée Paul Le Rolland, Drancy" },
       { date: "2024 – aujourd'hui", titre: "BUT MMI · 3e année", detail: "Parcours Développement Web, IUT de Bobigny, Université Sorbonne Paris Nord" },
@@ -250,7 +250,7 @@ const translations = {
     mentionsLegalesCookiesText: "This site uses Vercel Web Analytics (visit counting) and Vercel Speed Insights (page load performance measurement), both provided by the host Vercel. These tools do not set any cookies and do not collect any personal data or identifier that could track an individual visitor; data is aggregated and anonymous. No other tracking tool (such as Google Analytics) is used.",
     mentionsLegalesLiensTitle: "External links",
     mentionsLegalesLiensText: "This site contains links to third-party sites (GitHub, LinkedIn, project repositories). The publisher is not responsible for the content or privacy practices of these external sites.",
-    mentionsLegalesDerniereMaj: "Last updated: July 29, 2026",
+    mentionsLegalesDerniereMaj: "Last updated: December 15, 2026",
     formationItems: [
       { date: "2023-2024", titre: "General Baccalauréat", detail: "Mathematics & Computer Science track, Lycée Paul Le Rolland, Drancy" },
       { date: "2024 – present", titre: "BUT MMI · 3rd year", detail: "Web Development track, IUT de Bobigny, Sorbonne Paris Nord University" },
@@ -401,7 +401,7 @@ const translations = {
     mentionsLegalesCookiesText: "Este site utiliza o Vercel Web Analytics (contagem de visitas) e o Vercel Speed Insights (medição do desempenho de carregamento), ambos fornecidos pelo alojador Vercel. Estas ferramentas não utilizam cookies nem recolhem dados pessoais ou identificadores que permitam seguir um visitante individualmente; os dados são agregados e anónimos. Nenhuma outra ferramenta de rastreamento (como o Google Analytics) é utilizada.",
     mentionsLegalesLiensTitle: "Links externos",
     mentionsLegalesLiensText: "Este site contém links para sites de terceiros (GitHub, LinkedIn, repositórios de projetos). O editor não é responsável pelo conteúdo nem pelas práticas de privacidade destes sites externos.",
-    mentionsLegalesDerniereMaj: "Última atualização: 29 de julho de 2026",
+    mentionsLegalesDerniereMaj: "Última atualização: 15 de dezembro de 2026",
     formationItems: [
       { date: "2023-2024", titre: "Ensino secundário geral", detail: "Especialidade em Matemática e Informática, Lycée Paul Le Rolland, Drancy" },
       { date: "2024 – atualidade", titre: "BUT MMI · 3.º ano", detail: "Percurso de Desenvolvimento Web, IUT de Bobigny, Universidade Sorbonne Paris Nord" },
@@ -552,7 +552,7 @@ const translations = {
     mentionsLegalesCookiesText: "Este sitio utiliza Vercel Web Analytics (recuento de visitas) y Vercel Speed Insights (medición del rendimiento de carga), ambos proporcionados por el proveedor de alojamiento Vercel. Estas herramientas no utilizan cookies ni recopilan datos personales ni identificadores que permitan rastrear a un visitante individualmente; los datos son agregados y anónimos. No se utiliza ninguna otra herramienta de seguimiento (como Google Analytics).",
     mentionsLegalesLiensTitle: "Enlaces externos",
     mentionsLegalesLiensText: "Este sitio contiene enlaces a sitios de terceros (GitHub, LinkedIn, repositorios de proyectos). El editor no se hace responsable del contenido ni de las prácticas de privacidad de estos sitios externos.",
-    mentionsLegalesDerniereMaj: "Última actualización: 29 de julio de 2026",
+    mentionsLegalesDerniereMaj: "Última actualización: 15 de diciembre de 2026",
     formationItems: [
       { date: "2023-2024", titre: "Bachillerato general", detail: "Especialidad en Matemáticas e Informática, Lycée Paul Le Rolland, Drancy" },
       { date: "2024 – actualidad", titre: "BUT MMI · 3.er año", detail: "Itinerario de Desarrollo Web, IUT de Bobigny, Universidad Sorbonne Paris Nord" },
