@@ -14,6 +14,9 @@ const certifFichiers = {
   PSSM: "/assets/certif/PSSM.png",
 }
 
+const carte = "rounded-2xl border border-cyan-400/15 bg-white/[0.03] p-6"
+const chip = "rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-3 py-1 text-sm text-gray-200"
+
 function Skills() {
   const { t } = useLanguage()
 
@@ -24,7 +27,6 @@ function Skills() {
     { categorie: t.skillsCategorieOutils, items: techItems.Outils },
     { categorie: t.skillsCategorieLangues, items: t.skillsLanguesItems },
     { categorie: t.skillsCategorieSoft, items: t.skillsSoftItems },
-    { categorie: t.skillsCategorieCertifications, items: [] },
   ]
 
   const certifications = [
@@ -34,17 +36,17 @@ function Skills() {
   ]
 
   return (
-    <section id="Skills" className="min-h-screen px-6 md:px-16 pt-32 pb-24 text-white">
+    <section id="Skills" className="mx-auto w-full max-w-[1440px] px-6 pt-32 pb-24 text-white lg:px-12">
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-4xl font-bold text-white mb-12"
+        className="mb-12 text-4xl font-bold text-white"
       >
         {t.skillsTitle}
       </motion.h2>
 
-      <div className="grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {skills.map((groupe, i) => (
           <motion.div
             key={i}
@@ -52,42 +54,44 @@ function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.08 }}
             viewport={{ once: true }}
-            className="border-t border-cyan-400/15 pt-5"
+            className={carte}
           >
-            <h3 className="font-semibold mb-4 text-lg text-white">
-              {groupe.categorie}
-            </h3>
-
-            {groupe.categorie === t.skillsCategorieCertifications ? (
-              <div className="flex flex-col gap-3">
-                {certifications.map((cert) => (
-                  <a
-                    key={cert.key}
-                    href={cert.fichier}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-3 py-1 text-white/90 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 transition-colors group">
-                    <span className="text-sm">{cert.nom}</span>
-                    <span className="sr-only"> {t.nouvelleFenetre}</span>
-                    <span aria-hidden="true" className="text-white/40 group-hover:text-cyan-300 transition-colors">↗</span>
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <div className="flex flex-wrap gap-x-3 gap-y-2">
-                {groupe.items.map((skill, j) => (
-                  <span
-                    key={j}
-                    className="text-sm text-gray-300"
-                  >
-                    {skill}{j < groupe.items.length - 1 && <span className="text-cyan-400/40 ml-3">·</span>}
-                  </span>
-                ))}
-              </div>
-            )}
+            <h3 className="mb-4 text-lg font-semibold text-white">{groupe.categorie}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {groupe.items.map(skill => (
+                <li key={skill} className={chip}>{skill}</li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>
+
+      {/* Certifications */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        viewport={{ once: true }}
+        className={`${carte} mt-6 flex flex-col gap-4 md:flex-row md:items-center md:gap-8`}
+      >
+        <h3 className="shrink-0 text-lg font-semibold text-white">{t.skillsCategorieCertifications}</h3>
+        <ul className="flex flex-wrap gap-3">
+          {certifications.map(cert => (
+            <li key={cert.key}>
+              <a
+                href={cert.fichier}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-cyan-400/30 px-4 py-1.5 text-sm text-white/90 transition-colors hover:border-cyan-400/70 hover:bg-cyan-400/10 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+              >
+                {cert.nom}
+                <span className="sr-only"> {t.nouvelleFenetre}</span>
+                <span aria-hidden="true" className="text-white/40 transition-colors group-hover:text-cyan-300">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
     </section>
   )
 }
