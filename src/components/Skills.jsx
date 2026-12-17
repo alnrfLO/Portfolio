@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { useLanguage } from '../context/useLanguage'
+import { useHalloween } from '../hooks/useHalloween'
+import Toile from './halloween/Toile'
 
 const techItems = {
   Frontend: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Angular"],
@@ -19,6 +21,7 @@ const chip = "rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-3 py-
 
 function Skills() {
   const { t } = useLanguage()
+  const halloween = useHalloween()
 
   const skills = [
     { categorie: t.skillsCategorieFrontend, items: techItems.Frontend },
@@ -54,8 +57,11 @@ function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.08 }}
             viewport={{ once: true }}
-            className={carte}
+            className={`${carte} relative overflow-hidden`}
           >
+            {halloween && groupe.categorie === t.skillsCategorieBDD && (
+              <Toile araignee className="absolute top-0 right-0 w-[130px]" />
+            )}
             <h3 className="mb-4 text-lg font-semibold text-white">{groupe.categorie}</h3>
             <ul className="flex flex-wrap gap-2">
               {groupe.items.map(skill => (

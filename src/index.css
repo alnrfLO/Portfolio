@@ -70,3 +70,43 @@ h1, h2, h3, h4 {
     transform: translateY(var(--y-fige));
   }
 }
+
+@keyframes chauve-souris-plane {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+  50% { transform: translate3d(6px, -8px, 0) rotate(var(--rot, 0deg)); }
+}
+
+@keyframes chauve-souris-bat {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+
+.chauve-souris {
+  animation: chauve-souris-plane 6s ease-in-out infinite;
+}
+
+.chauve-souris-ailes {
+  animation: chauve-souris-bat 0.9s ease-in-out infinite;
+  transform-origin: 50% 40%;
+}
+
+@keyframes araignee-descend {
+  0%, 100% { transform: translateY(-40px); }
+  50% { transform: translateY(0); }
+}
+
+.araignee-descend {
+  animation: araignee-descend 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chauve-souris,
+  .chauve-souris-ailes,
+  .araignee-descend {
+    animation: none !important;
+  }
+
+  .chauve-souris {
+    transform: rotate(var(--rot, 0deg));
+  }
+}

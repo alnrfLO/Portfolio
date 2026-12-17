@@ -2,6 +2,8 @@ import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
 import { useState, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useLanguage } from '../context/useLanguage'
+import { useHalloween } from '../hooks/useHalloween'
+import Toile from './halloween/Toile'
 import { useModale } from '../hooks/useModale'
 
 const img = (chemin) => `/assets/projets/${chemin}`
@@ -304,6 +306,7 @@ function FeuillePlaceholder({ project }) {
 
 function Dossier({ tech, projets, onOpen, index, ouvert }) {
   const { t, langue } = useLanguage()
+  const halloween = useHalloween()
   const vide = projets.length === 0
   const feuilles = feuillesDe(projets)
   const etat = vide ? 'repos' : undefined
@@ -367,6 +370,7 @@ function Dossier({ tech, projets, onOpen, index, ouvert }) {
         >
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-(--dossier-lisere) to-transparent" />
           <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-white/[0.06] to-transparent" />
+          {halloween && tech === "Ren'Py" && <Toile araignee className="absolute top-0 right-0 w-[110px]" />}
 
           <span className="relative flex items-center gap-4">
             <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-(--dossier-lisere) bg-white/[0.04]">
