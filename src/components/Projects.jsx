@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
 import { useState, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useLanguage } from '../context/useLanguage'
@@ -250,115 +250,206 @@ function Modal({ project, onClose, returnFocusRef }) {
   )
 }
 
-// Teintes d'un dossier, dérivées de la couleur de son langage
+const ecranMockup = { width: '153.23%', height: '133%', left: '-26.74%', top: '-12.07%' }
+
+function Capture({ project, className = '', fallback }) {
+  const photo = project.photos[0]
+  return (
+    <span className={`relative block aspect-[1253/812] overflow-hidden bg-[#0a1628] ${className}`}>
+      {photo ? (
+        <img
+          src={photo}
+          alt=""
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          className="absolute max-w-none select-none"
+          style={ecranMockup}
+        />
+      ) : fallback}
+    </span>
+  )
+}
+
 function variablesDossier(tech) {
   const { teinte } = couleurDe(tech)
   return {
-    '--dossier-fond': `color-mix(in srgb, ${teinte} 14%, #10222A)`,
-    '--dossier-bord': `color-mix(in srgb, ${teinte} 40%, transparent)`,
-    '--dossier-icone': `color-mix(in srgb, ${teinte} 65%, white)`,
+    '--teinte': teinte,
+    '--dossier-icone': `color-mix(in srgb, ${teinte} 70%, white)`,
+    '--dossier-onglet': `color-mix(in srgb, ${teinte} 55%, #0f2430)`,
+    '--dossier-dos': `color-mix(in srgb, ${teinte} 5%, #0b1a22)`,
+    '--dossier-rabat': `color-mix(in srgb, ${teinte} 7%, #112630)`,
+    '--dossier-lisere': `color-mix(in srgb, ${teinte} 60%, transparent)`,
+    '--dossier-halo': `color-mix(in srgb, ${teinte} 45%, transparent)`,
   }
 }
 
-const bordureDossier = "border-(--dossier-bord) transition-colors group-enabled:group-hover:border-cyan-400 group-focus-visible:border-cyan-400"
+const feuillesDe = (projets) => projets.slice(0, 3)
 
-function Dossier({ tech, projets, onOpen, index }) {
+const ressort = { type: 'spring', stiffness: 260, damping: 26 }
+const transitionPartagee = { layout: { type: 'spring', stiffness: 210, damping: 28 } }
+
+const poseFeuilles = [
+  { repos: { x: '-32%', y: 12, rotate: -7 }, survol: { x: '-50%', y: -22, rotate: -12 } },
+  { repos: { x: '0%', y: 4, rotate: 1 }, survol: { x: '0%', y: -40, rotate: 0 } },
+  { repos: { x: '32%', y: 16, rotate: 7 }, survol: { x: '50%', y: -18, rotate: 12 } },
+]
+
+function FeuillePlaceholder({ project }) {
+  return (
+    <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_50%_30%,var(--dossier-halo),transparent_70%)] px-3 text-center">
+      <IconeDossier className="h-8 w-8 text-(--dossier-icone)" />
+      <span className="font-display text-xs font-bold text-white/85">{project.titre}</span>
+    </span>
+  )
+}
+
+function Dossier({ tech, projets, onOpen, index, ouvert }) {
   const { t, langue } = useLanguage()
   const vide = projets.length === 0
-  const vignettes = projets.filter(p => p.photos.length > 0).slice(0, 3)
+  const feuilles = feuillesDe(projets)
+  const etat = vide ? 'repos' : undefined
 
   return (
     <motion.li
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.06 }}
+      transition={{ delay: index * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       viewport={{ once: true }}
     >
-      <button
+      <motion.button
         type="button"
         onClick={onOpen}
         disabled={vide}
         aria-haspopup="dialog"
-        style={variablesDossier(tech)}
-        className={`group relative block w-full rounded-2xl pt-5 text-left transition-transform duration-200 enabled:hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-45 ${focusClasses}`}
+        initial="repos"
+        animate={etat ?? 'repos'}
+        whileHover={vide ? undefined : 'survol'}
+        whileFocus={vide ? undefined : 'survol'}
+        whileTap={vide ? undefined : { scale: 0.985 }}
+        style={{ ...variablesDossier(tech), perspective: 1100 }}
+        className={`group relative block h-64 w-full rounded-2xl text-left disabled:cursor-not-allowed disabled:opacity-40 ${focusClasses}`}
       >
-        {/* Onglet du dossier : il recouvre la bordure haute du corps */}
-        <span aria-hidden="true" className={`absolute top-0 left-0 z-10 h-[21px] w-2/5 max-w-44 rounded-t-xl border border-b-0 bg-(--dossier-fond) ${bordureDossier}`} />
+        <motion.span
+          aria-hidden="true"
+          variants={{ repos: { opacity: 0 }, survol: { opacity: 1 } }}
+          transition={{ duration: 0.3 }}
+          className="pointer-events-none absolute inset-x-6 -bottom-2 top-10 rounded-3xl bg-(--dossier-halo) blur-2xl"
+        />
 
-        <span className={`relative flex h-52 flex-col justify-end overflow-hidden rounded-2xl rounded-tl-none border bg-(--dossier-fond) p-6 ${bordureDossier}`}>
-          {/* Vignettes des premiers projets, comme des feuilles rangées dans le dossier */}
-          <span aria-hidden="true" className="absolute top-5 right-5 h-28 w-52">
-            {vignettes.map((p, i) => (
-              <img
+        <svg aria-hidden="true" focusable="false" className="absolute top-0 left-0 h-[26px] w-[150px]" viewBox="0 0 150 26" preserveAspectRatio="none">
+          <path d="M0 26V10Q0 0 12 0H96Q104 0 109 6L118 20Q122 26 131 26Z" fill="var(--dossier-onglet)" />
+        </svg>
+
+        <span aria-hidden="true" className="absolute inset-x-0 top-[25px] bottom-0 rounded-2xl rounded-tl-none border border-white/[0.07] bg-(--dossier-dos) shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]" />
+
+        <span aria-hidden="true" className="absolute inset-x-0 top-[38px] bottom-14 isolate z-0 flex justify-center">
+          {!ouvert && feuilles.map((p, i) => {
+            const pose = poseFeuilles[feuilles.length === 1 ? 1 : feuilles.length === 2 ? [0, 2][i] : i]
+            return (
+              <motion.span
                 key={p.id}
-                src={p.photos[0]}
-                alt=""
-                width="1920"
-                height="1080"
-                loading="lazy"
-                decoding="async"
-                className="absolute aspect-video w-36 rounded-md border border-white/20 bg-white object-cover opacity-50 shadow-lg transition-opacity group-enabled:group-hover:opacity-75"
-                style={{ right: i * 26, top: i * 12, zIndex: 3 - i, rotate: `${[5, -3, -10][i]}deg` }}
-              />
-            ))}
-          </span>
-          <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-(--dossier-fond) from-35% to-transparent" />
+                layoutId={`feuille-${p.id}`}
+                variants={{ repos: pose.repos, survol: pose.survol }}
+                transition={{ ...ressort, ...transitionPartagee }}
+                className="absolute top-0 w-[54%] overflow-hidden rounded-lg shadow-[0_10px_30px_-8px_rgba(0,0,0,0.7)] ring-1 ring-white/15"
+                style={{ zIndex: i === 1 ? 3 : 2 }}
+              >
+                <Capture project={p} fallback={<FeuillePlaceholder project={p} />} />
+              </motion.span>
+            )
+          })}
+        </span>
 
-          <span className="relative flex items-center gap-3">
-            <IconeDossier className="h-8 w-8 shrink-0 text-(--dossier-icone)" />
-            <span>
-              <span className="block font-display text-xl font-bold text-white">{nomDossier(tech)}</span>
+        <motion.span
+          variants={{ repos: { rotateX: 0, y: 0 }, survol: { rotateX: -16, y: 4 } }}
+          transition={ressort}
+          style={{ transformOrigin: '50% 100%' }}
+          className="absolute inset-x-0 bottom-0 z-10 flex h-[58%] flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-(--dossier-rabat)/95 p-5 shadow-[0_-12px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md"
+        >
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-(--dossier-lisere) to-transparent" />
+          <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-white/[0.06] to-transparent" />
+
+          <span className="relative flex items-center gap-4">
+            <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-(--dossier-lisere) bg-white/[0.04]">
+              <IconeDossier className="h-6 w-6 text-(--dossier-icone)" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-display text-xl font-bold text-white">{nomDossier(tech)}</span>
               <span className="block text-sm text-gray-300">{compterProjets(projets.length, langue, t)}</span>
             </span>
+            <motion.span
+              aria-hidden="true"
+              variants={{ repos: { opacity: 0, x: -8 }, survol: { opacity: 1, x: 0 } }}
+              transition={{ duration: 0.25 }}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-(--teinte) text-[#04080f]"
+            >
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </motion.span>
           </span>
-        </span>
-      </button>
+        </motion.span>
+      </motion.button>
     </motion.li>
   )
 }
 
 const bandeTravaux = "h-2 shrink-0 bg-[repeating-linear-gradient(-45deg,#fbbf24_0_10px,#0a1628_10px_20px)]"
 
-function CarteProjet({ project, onOpen, index }) {
+function CarteProjet({ project, onOpen, index, depuisFeuille }) {
   const { t } = useLanguage()
-  const photo = project.photos[0]
+  const delai = 0.12 + index * 0.06
+  const apparition = depuisFeuille
+    ? {}
+    : { initial: { opacity: 0, y: 24, scale: 0.96 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: 12, transition: { duration: 0.15 } }, transition: { delay: delai, ...ressort } }
 
   return (
     <motion.button
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.1 + index * 0.05 }}
-      className={`group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left transition hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-white/[0.05] ${focusClasses}`}
+      {...apparition}
+      className={`group relative flex h-full w-full flex-col rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1 ${focusClasses}`}
     >
-      <span className="relative block aspect-video overflow-hidden bg-white">
-        {photo ? (
-          <img
-            src={photo}
-            alt=""
-            width="1920"
-            height="1080"
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full scale-[1.15] object-cover transition-transform duration-500 group-hover:scale-[1.22]"
-          />
-        ) : (
-          <span aria-hidden="true" className="flex h-full flex-col bg-[#0a1628]">
-            <span className={bandeTravaux} />
-            <span className="flex flex-1 items-center justify-center text-4xl">🚧</span>
-            <span className={bandeTravaux} />
-          </span>
-        )}
+      <motion.span
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0, transition: { duration: 0.12 } }}
+        transition={{ delay: depuisFeuille ? 0.25 : 0 }}
+        className="absolute inset-0 rounded-2xl border border-white/10 bg-white/[0.03] transition-colors group-hover:border-cyan-400/60 group-hover:bg-white/[0.05]"
+      />
+      <motion.span
+        layoutId={depuisFeuille ? `feuille-${project.id}` : undefined}
+        transition={transitionPartagee}
+        className="relative z-10 block overflow-hidden rounded-t-2xl"
+      >
+        <Capture
+          project={project}
+          className="transition-transform duration-500 group-hover:scale-[1.04]"
+          fallback={
+            <span aria-hidden="true" className="absolute inset-0 flex flex-col">
+              <span className={bandeTravaux} />
+              <span className="flex flex-1 items-center justify-center text-4xl">🚧</span>
+              <span className={bandeTravaux} />
+            </span>
+          }
+        />
         {project.enTravaux && (
           <span className="absolute top-3 left-3 rounded-full border border-cyan-400/60 bg-[#0a1628] px-2.5 py-1 text-[11px] font-semibold tracking-wider text-cyan-300 uppercase">
             {t.enTravaux}
           </span>
         )}
-      </span>
+      </motion.span>
 
-      <span className="flex flex-1 flex-col gap-3 p-4">
+      <motion.span
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, transition: { duration: 0.1 } }}
+        transition={{ delay: depuisFeuille ? 0.28 : 0 }}
+        className="relative flex flex-1 flex-col gap-3 p-4"
+      >
         <span className="font-display leading-snug font-bold text-white">{project.titre}</span>
         <span className="mt-auto flex flex-wrap gap-2">
           <span className={`rounded-full border px-2.5 py-1 text-xs ${couleurDe(project.tech).badge}`}>{nomDossier(project.tech)}</span>
@@ -367,7 +458,7 @@ function CarteProjet({ project, onOpen, index }) {
           </span>
         </span>
         <span className="sr-only">{t.voirDetails}</span>
-      </span>
+      </motion.span>
     </motion.button>
   )
 }
@@ -378,33 +469,45 @@ function ModaleDossier({ tech, projets, onClose, onOpenProject, returnFocusRef }
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
   const titreId = 'modale-dossier-titre'
+  const idsFeuilles = feuillesDe(projets).map(p => p.id)
 
   useModale({ overlayRef, dialogRef, initialFocusRef: closeButtonRef, onClose, returnFocusRef })
 
   return createPortal(
-    <motion.div
-      ref={overlayRef}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-6"
-      onClick={onClose}
-    >
+    <div ref={overlayRef} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       <motion.div
+        aria-hidden="true"
+        onClick={onClose}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0, transition: { duration: 0.25, delay: 0.1 } }}
+        className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
+      />
+      <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titreId}
-        initial={{ opacity: 0, y: 24, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 16, scale: 0.98 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 30 }}
         style={variablesDossier(tech)}
-        className="flex max-h-[92dvh] w-full max-w-[1380px] flex-col overflow-hidden rounded-[20px] border border-cyan-400/25 bg-[#0A1628] shadow-[0_0_80px_-20px_rgba(34,211,238,0.35)]"
-        onClick={e => e.stopPropagation()}
+        className="relative flex max-h-[92dvh] w-full max-w-[1380px] flex-col"
       >
-        <div className="flex items-center gap-4 p-5 sm:p-8 sm:pb-6">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-(--dossier-bord) bg-(--dossier-fond)">
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.22, delay: 0.08 } }}
+          transition={ressort}
+          className="absolute inset-0 rounded-[20px] border border-cyan-400/25 bg-[#0A1628] bg-[image:radial-gradient(ellipse_at_top_left,var(--dossier-halo),transparent_55%)] shadow-[0_0_80px_-20px_rgba(34,211,238,0.35)]"
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0.12 } }}
+          transition={{ delay: 0.08 }}
+          className="relative flex items-center gap-4 p-5 sm:p-8 sm:pb-6"
+        >
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-(--dossier-lisere) bg-white/[0.04]">
             <IconeDossier className="h-7 w-7 text-(--dossier-icone)" />
           </span>
           <div className="min-w-0 flex-1">
@@ -412,19 +515,19 @@ function ModaleDossier({ tech, projets, onClose, onOpenProject, returnFocusRef }
             <p className="text-sm text-gray-300">{compterProjets(projets.length, langue, t)}</p>
           </div>
           <BoutonFermer ref={closeButtonRef} onClick={onClose} />
-        </div>
+        </motion.div>
 
-        <div className="overflow-y-auto px-5 pt-1 pb-5 sm:px-8 sm:pb-8">
+        <div className="relative overflow-y-auto px-5 pt-1 pb-5 sm:px-8 sm:pb-8">
           <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {projets.map((p, i) => (
               <li key={p.id}>
-                <CarteProjet project={p} index={i} onOpen={(e) => onOpenProject(p, e)} />
+                <CarteProjet project={p} index={i} depuisFeuille={idsFeuilles.includes(p.id)} onOpen={(e) => onOpenProject(p, e)} />
               </li>
             ))}
           </ul>
         </div>
-      </motion.div>
-    </motion.div>,
+      </div>
+    </div>,
     document.body
   )
 }
@@ -453,6 +556,7 @@ function Projects() {
   const fermerProjet = useCallback(() => setSelected(null), [])
 
   return (
+    <MotionConfig reducedMotion="user">
     <section id="Projects" className="mx-auto w-full max-w-[1440px] scroll-mt-(--hauteur-header) px-6 py-16 text-white lg:px-12">
       <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <motion.h2
@@ -492,7 +596,7 @@ function Projects() {
       {/* Dossiers par langage */}
       <ul className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {dossiers.map((tech, i) => (
-          <Dossier key={tech} tech={tech} projets={projetsDe(tech)} index={i} onOpen={(e) => ouvrirDossier(tech, e)} />
+          <Dossier key={tech} tech={tech} projets={projetsDe(tech)} index={i} ouvert={dossierOuvert === tech} onOpen={(e) => ouvrirDossier(tech, e)} />
         ))}
       </ul>
 
@@ -513,6 +617,7 @@ function Projects() {
         {selected && <Modal key={selected.id} project={selected} onClose={fermerProjet} returnFocusRef={projetTriggerRef} />}
       </AnimatePresence>
     </section>
+    </MotionConfig>
   )
 }
 
