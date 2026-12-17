@@ -65,7 +65,6 @@ function TypewriterText({ text, delay = 0, speed = 50, showCursor = false }) {
 function Hero({ headingRef }) {
   const { t, langue } = useLanguage()
   const noel = useNoel()
-  // Sur mobile, le badge ne se coupe qu'avant la durée ou avant le lieu
   const [badgeQuoi, badgeOu] = t.heroBadge.split(' · ')
   const totalDuration = paths.length * 0.1 + 0.5
   const name = "Rafael Antunes Oliveira"
@@ -107,7 +106,6 @@ function Hero({ headingRef }) {
           ))}
         </svg>
 
-        {/* En décembre, bonnet en biais sur le haut droit de la rose (−25° dans Figma, où le sens positif est antihoraire) */}
         {noel && (
           <motion.div
             initial={{ opacity: 0, y: -16 }}

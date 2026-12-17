@@ -45,7 +45,6 @@ function About() {
         {t.apropos}
       </motion.h2>
 
-      {/* Introduction + sport */}
       <div className="mb-20 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
         <motion.div {...apparition(0.1)} className="border-l-2 border-cyan-400/30 pl-6">
           <h3 className="mb-3 text-xl font-semibold text-white">{t.introTitle}</h3>
@@ -62,7 +61,6 @@ function About() {
         </motion.div>
       </div>
 
-      {/* Formation + expérience */}
       <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
         <Timeline titre={t.formationTitle} items={t.formationItems} delay={0.3} />
         <Timeline titre={t.experienceTitle} items={t.experienceItems} delay={0.4} />

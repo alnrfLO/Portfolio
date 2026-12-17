@@ -25,7 +25,6 @@ function App() {
         className="min-h-screen pt-(--hauteur-header) text-white"
         style={{
           background: 'linear-gradient(135deg, #10222A 0%, #234755 50%, #070C13 100%)',
-          // Navbar de 62 px, plus la guirlande de 22 px en décembre
           '--hauteur-header': noel ? '84px' : '62px',
         }}
       >

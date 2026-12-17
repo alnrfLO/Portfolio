@@ -26,7 +26,6 @@ const app = (
   </StrictMode>
 )
 
-// Le HTML est prérendu au build : on hydrate s'il est présent (sinon, en dev, rendu classique).
 if (container.hasChildNodes()) {
   hydrateRoot(container, app)
 } else {

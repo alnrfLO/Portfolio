@@ -1,5 +1,3 @@
-// Neige légère sur toute la page : 50 flocons en CSS (points et quelques ❄).
-// Tirage pseudo-aléatoire à graine fixe : les flocons restent les mêmes d'un rendu à l'autre.
 function aleatoire(graine) {
   let a = graine
   return () => {

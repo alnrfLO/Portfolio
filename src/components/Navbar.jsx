@@ -16,7 +16,6 @@ const sections = [
 const focusClasses = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
 const lienClasses = `rounded transition-colors hover:text-cyan-400 ${focusClasses}`
 
-// Section visible au centre de l'écran, pour colorer le lien actif
 function useSectionActive(actif) {
   const [sectionActive, setSectionActive] = useState(sections[0].id)
 

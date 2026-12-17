@@ -2,13 +2,9 @@ import { useEffect } from 'react'
 
 const FOCUSABLES = 'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'
 
-// Modales ouvertes, de la plus ancienne à la plus récente : seule la dernière
-// réagit au clavier, celles du dessous sont rendues inertes.
 const pile = []
 let overflowInitial = ''
 
-// Comportement commun des modales : focus initial, piège du focus, Échap,
-// page et modales du dessous inertes, retour du focus à la fermeture.
 export function useModale({ overlayRef, dialogRef, initialFocusRef, onClose, returnFocusRef }) {
   useEffect(() => {
     const overlay = overlayRef.current

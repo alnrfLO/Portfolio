@@ -28,7 +28,6 @@ function Contact() {
       </motion.p>
 
       <div className="grid gap-10 md:grid-cols-2 md:gap-16">
-        {/* Formulaire */}
         <motion.form
           action="https://formspree.io/f/xrbnlbdd"
           method="POST"
@@ -55,7 +54,6 @@ function Contact() {
           </button>
         </motion.form>
 
-        {/* Liens */}
         <motion.div {...apparition(0.3)} className="flex flex-col justify-center">
           <div className="mb-8 flex flex-col gap-1">
             <a href="mailto:rafael.atns.dev@gmail.com" className={lien}>

@@ -26,7 +26,6 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Mode Noël : guirlande et neige (voir src/components/noel) */
 @keyframes guirlande-scintille {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
@@ -60,7 +59,6 @@ h1, h2, h3, h4 {
   animation: neige-oscille ease-in-out infinite alternate;
 }
 
-/* Animations réduites : guirlande fixe, neige figée à sa place */
 @media (prefers-reduced-motion: reduce) {
   .guirlande-ampoule,
   .neige-oscille {

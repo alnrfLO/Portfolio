@@ -26,7 +26,6 @@ const projects = [
   { id: "proj18", titre: "Chaos (mod Minecraft)", tech: "Java", type: "perso", github: "https://github.com/alnrfLO/chaos_mode", live: "https://github.com/alnrfLO/chaos_mode", photos: [img("chaos/portail.webp"), img("chaos/dimension.webp"), img("chaos/campfire.webp"), img("chaos/campfire-interface.webp"), img("chaos/onglet-creatif.webp"), img("chaos/epee.webp")] },
 ]
 
-// Couleur de chaque langage : classes du badge et teinte (hex) de son dossier
 const couleurs = {
   "Python": { badge: "bg-blue-500/20 text-blue-300 border-blue-500/30", teinte: "#3b82f6" },
   "HTML/CSS/PHP": { badge: "bg-orange-500/20 text-orange-300 border-orange-500/30", teinte: "#f97316" },
@@ -38,8 +37,6 @@ const couleurs = {
 const couleurParDefaut = { badge: "bg-gray-500/20 text-gray-300 border-gray-500/30", teinte: "#6b7280" }
 const couleurDe = (tech) => couleurs[tech] ?? couleurParDefaut
 
-// Un dossier par langage, tiré des données : un nouveau projet tombe tout seul
-// dans le bon dossier, et un langage absent de cet ordre s'ajoute à la fin.
 const ordreDossiers = ["Python", "React", "JS/HTML/CSS", "HTML/CSS/PHP", "Java", "Ren'Py"]
 const rang = (tech) => {
   const i = ordreDossiers.indexOf(tech)
@@ -55,7 +52,6 @@ const couleursType = {
 
 const focusClasses = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
 
-// « 1 projet », « 4 projets »… selon les règles de pluriel de la langue
 function compterProjets(n, langue, t) {
   const forme = new Intl.PluralRules(langue).select(n)
   return `${n} ${t.projetsCompteur[forme] ?? t.projetsCompteur.other}`
@@ -568,7 +564,6 @@ function Projects() {
           {t.projetsTitle}
         </motion.h2>
 
-        {/* Filtre statut : il agit sur le contenu et les compteurs des dossiers */}
         <div className="flex flex-wrap gap-3" role="group" aria-label={t.filtrerParStatutLabel}>
           {[
             { key: "tous", label: t.tous },
@@ -593,7 +588,6 @@ function Projects() {
       </div>
       <p className="sr-only" aria-live="polite">{compterProjets(visibles.length, langue, t)}</p>
 
-      {/* Dossiers par langage */}
       <ul className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {dossiers.map((tech, i) => (
           <Dossier key={tech} tech={tech} projets={projetsDe(tech)} index={i} ouvert={dossierOuvert === tech} onOpen={(e) => ouvrirDossier(tech, e)} />

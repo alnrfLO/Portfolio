@@ -1,5 +1,3 @@
-// Guirlande lumineuse sous la navbar : fil qui ondule et ampoules qui scintillent.
-// Dessinée sur 2560 px puis rognée à la largeur de l'écran.
 const LARGEUR = 2560
 const PAS = 64
 const couleurs = ['#ef4444', '#22c55e', '#facc15', '#61dafb', '#f472b6']
@@ -9,7 +7,6 @@ const ampoules = Array.from({ length: LARGEUR / PAS }, (_, i) => ({
   couleur: couleurs[i % couleurs.length],
 }))
 
-// Le fil retombe entre deux accroches ; une ampoule pend au creux de chaque arc
 const fil = `M0 3 ${ampoules.map(({ x }) => `Q${x} 13 ${x + PAS / 2} 3`).join(' ')}`
 
 function Guirlande() {
