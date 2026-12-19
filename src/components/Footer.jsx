@@ -17,7 +17,10 @@ function Footer() {
           <Cimetiere />
         </Suspense>
       )}
-      <p className="mx-auto max-w-[1440px] px-6 py-8 text-center lg:px-12">
+      {halloween && (
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-[#03070d] lg:hidden" />
+      )}
+      <p className="mx-auto max-w-[1440px] px-6 pt-8 pb-28 text-center lg:px-12 lg:pb-8">
         © {new Date().getFullYear()} Rafael Antunes Oliveira ·{' '}
         <Link to="/accessibilite" className={lienClasses}>{t.accessibiliteTitle}</Link>
         {' · '}
